@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#2B2A5F">
+  <title>Rune Drop</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="backdrop"></div>
+  <div id="stage">
+    <canvas id="view"></canvas>
+
+    <div id="hud" class="hidden">
+      <div class="hud-box" id="box-score">
+        <div class="hud-label" id="mode-label">Level 1</div>
+        <div class="hud-value" id="score">0</div>
+      </div>
+      <div class="hud-box" id="box-next">
+        <div class="hud-label">Next</div>
+        <img id="next-rune" alt="">
+      </div>
+      <div class="hud-box" id="box-weak">
+        <div class="hud-label">Weak to</div>
+        <img id="weak-rune" alt="">
+        <span id="weak-mult">x2</span>
+      </div>
+      <div class="hud-box" id="box-chain"></div>
+      <div class="hud-box" id="box-spells">
+        <button class="spell" data-spell="hammer"><img src="assets/images/spell-hammer.png" alt="Hammer"><span></span></button>
+        <button class="spell" data-spell="quake"><img src="assets/images/spell-quake.png" alt="Quake"><span></span></button>
+        <button class="spell" data-spell="rise"><img src="assets/images/spell-rise.png" alt="Rise"><span></span></button>
+      </div>
+      <div class="bar" id="mana"><i></i><b>Magic</b></div>
+      <div id="foe">
+        <div id="foe-name"></div>
+        <div class="bar" id="health"><u></u><i></i><b></b></div>
+        <div id="foe-turns"></div>
+      </div>
+      <button class="round" id="btn-pause"><img src="assets/images/btn-pause.png" alt="Pause"></button>
+      <div id="bubble" class="hidden"><p></p></div>
+      <div id="hint"></div>
+      <div id="banner"></div>
+    </div>
+
+    <section class="screen" id="menu">
+      <img id="logo" src="assets/images/logo.png" alt="Rune Drop">
+      <img id="menu-golem" src="assets/images/golem-moss-idle.png" alt="">
+      <div id="menu-runes"></div>
+      <div class="menu-buttons">
+        <button class="wide green" id="btn-adventure"><span>Adventure</span></button>
+        <button class="wide orange" id="btn-endless"><span>Endless</span></button>
+        <button class="wide blue" id="btn-help"><span>How to play</span></button>
+      </div>
+      <div class="corner">
+        <button class="round" data-toggle="sound"><img alt="Sound"></button>
+        <button class="round" data-toggle="music"><img alt="Music"></button>
+      </div>
+      <div id="best"></div>
+    </section>
+
+    <section class="screen hidden" id="levels">
+      <button class="round top-left" id="btn-levels-back"><img src="assets/images/btn-back.png" alt="Back"></button>
+      <div class="ribbon"><span id="world-name"></span></div>
+      <div class="total"><img src="assets/images/star.png" alt=""><span id="star-total"></span></div>
+      <div class="board">
+        <img id="world-golem" alt="">
+        <div id="tiles"></div>
+      </div>
+      <button class="round" id="world-prev"><img src="assets/images/btn-back.png" alt="Previous world"></button>
+      <button class="round" id="world-next"><img src="assets/images/btn-next.png" alt="Next world"></button>
+      <div id="dots"></div>
+    </section>
+
+    <section class="screen shade hidden" id="popup">
+      <div class="card">
+        <div class="ribbon"><span id="popup-title"></span></div>
+        <div class="stars" id="popup-stars"><img alt=""><img alt=""><img alt=""></div>
+        <div id="popup-body"></div>
+        <div class="row" id="popup-buttons"></div>
+      </div>
+    </section>
+
+    <div id="loading"><div class="bar"><i></i><b>Loading</b></div></div>
+  </div>
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/battle.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
